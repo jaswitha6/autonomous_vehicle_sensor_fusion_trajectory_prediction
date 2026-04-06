@@ -1,4 +1,4 @@
-# 🚗 Autonomous Vehicle Sensor Fusion & Trajectory Prediction
+# Autonomous Vehicle Sensor Fusion & Trajectory Prediction
 
 > Predicting real-world vehicle trajectories using deep learning — LSTM, GRU, and Transformer models trained on 11.8 million highway records.
 
@@ -10,13 +10,13 @@
 
 ---
 
-## 🌐 Live Project Page
+## Live Project Page
 
 **[View the interactive project showcase →](https://yourusername.github.io/autonomous-vehicle-trajectory-prediction)**
 
 ---
 
-## 📌 Overview
+## Overview
 
 This project builds and benchmarks three deep learning architectures for **vehicle trajectory prediction** using the real-world NGSIM (Next Generation Simulation) highway dataset. The goal is to accurately predict the next position (Local_X, Local_Y) of a vehicle given its last 10 timesteps of sensor data — a core challenge in autonomous driving systems.
 
@@ -28,19 +28,19 @@ This project builds and benchmarks three deep learning architectures for **vehic
 
 ---
 
-## 📊 Results at a Glance
+## Results at a Glance
 
 | Model | MAE | RMSE | ADE | FDE |
 |-------|-----|------|-----|-----|
 | GRU | 0.0088 | 0.0261 | 0.0130 | 0.0130 |
-| **LSTM** ⭐ | **0.0061** | **0.0251** | **0.0102** | **0.0102** |
+| **LSTM**  | **0.0061** | **0.0251** | **0.0102** | **0.0102** |
 | Transformer | 0.0148 | 0.0285 | 0.0222 | 0.0222 |
 
 **LSTM achieved the best performance** across all four metrics, with the lowest MAE of 0.0061 — a ~31% improvement over GRU and ~59% over the Transformer.
 
 ---
 
-## 🗂️ Dataset
+## Dataset
 
 **[NGSIM — Next Generation Simulation Vehicle Trajectories](https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj)**
 
@@ -52,7 +52,7 @@ This project builds and benchmarks three deep learning architectures for **vehic
 | Locations | US-101 Highway, I-80 Freeway |
 | Sampling | 100ms per frame |
 
-> ⚠️ **Note:** Due to the 1.4 GB file size, the dataset is not included in this repository. Download it from the link above and place it in the project directory as `Next_Generation_Simulation__NGSIM__Vehicle_Trajectories_and_Supporting_Data.csv`.
+> **Note:** Due to the 1.4 GB file size, the dataset is not included in this repository. Download it from the link above and place it in the project directory as `Next_Generation_Simulation__NGSIM__Vehicle_Trajectories_and_Supporting_Data.csv`.
 
 ### Features Used for Modeling
 From the 25 available columns, 8 trajectory-relevant features were selected:
@@ -65,7 +65,7 @@ Vehicle_ID | Global_Time | Local_X | Local_Y | v_length | v_Width | Space_Headwa
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 autonomous-vehicle-trajectory-prediction/
@@ -78,7 +78,7 @@ autonomous-vehicle-trajectory-prediction/
 
 ---
 
-## 🔬 Methodology
+## Methodology
 
 ### 1. Data Loading & EDA
 - Loaded 11.85M records across 25 columns
@@ -132,7 +132,7 @@ All models: `optimizer=Adam`, `loss=MSE`, `epochs=10`, `batch_size=64`, `validat
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 ```bash
@@ -163,7 +163,7 @@ Run all cells in order. The notebook is self-contained and walks through every s
 
 ---
 
-## 📈 Key Insights
+## Key Insights
 
 - **LSTM outperformed GRU** despite both being recurrent architectures — likely due to its gating mechanism retaining more long-range temporal dependencies in vehicle motion
 - **Transformer underperformed** on this task — attention-based models benefit from larger sequence lengths and datasets; with a sequence of only 10 timesteps, the recurrent models had an advantage
@@ -172,7 +172,7 @@ Run all cells in order. The notebook is self-contained and walks through every s
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Tools |
 |----------|-------|
@@ -185,18 +185,10 @@ Run all cells in order. The notebook is self-contained and walks through every s
 
 ---
 
-## 📚 References
+## References
 
 - [NGSIM Dataset — US DOT](https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj)
 - [Attention Is All You Need — Vaswani et al., 2017](https://arxiv.org/abs/1706.03762)
 - [LSTM — Hochreiter & Schmidhuber, 1997](https://www.bioinf.jku.at/publications/older/2604.pdf)
 
 ---
-
-## 📄 License
-
-This project is open source under the [MIT License](LICENSE).
-
----
-
-<p align="center">Built with 🧠 for autonomous driving research</p>
